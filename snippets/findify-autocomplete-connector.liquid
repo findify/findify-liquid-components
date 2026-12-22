@@ -1,5 +1,5 @@
 {% liquid
-  assign page_url = content_for_header | split: '"pageurl":"' | last | split: '"' | first | split: request.host | last | replace: '\/', '/' | replace: '%20', ' ' | replace: '\u0026', '&'
+  assign page_url = content_for_header | split: '"pageurl":"' | last | split: '"' | first | replace: '\/', '/' | replace: '%20', ' ' | replace: '\u0026', '&' | split: '&redirect=' | first
   assign query_parameters = page_url | split: 'sections=findify-autocomplete&' | last
   assign suggestions = query_parameters | split: 'suggestion=' | last | split: '&' | first | split: ','
   assign query = query_parameters | split: 'query=' | last | split: '&' | first
